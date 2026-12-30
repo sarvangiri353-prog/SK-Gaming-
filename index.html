@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK GAMING - Full Premium</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0F0F14;color:#fff;display:flex;transition:.3s}
+body.theme-blue{--gold:#00CFFF} body.theme-green{--gold:#25D366} body.theme-purple{--gold:#C084FC} body.theme-red{--gold:#FF5252}
+:root{--gold:#FFD700}
+.sidebar{width:68px;background:#17171F;min-height:100vh;padding:15px 0;text-align:center;position:fixed;left:0;top:0;z-index:100}
+.sidebar div{font-size:22px;margin:10px 8px;opacity:.6;cursor:pointer;padding:8px;border-radius:12px}
+.sidebar div.active,.sidebar div:hover{opacity:1;background:#2A2A35;color:var(--gold)}
+.main{margin-left:68px;padding:16px;width:100%;padding-bottom:40px}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.header input{background:#1C1C26;border:1px solid #333;color:#fff;padding:10px 15px;border-radius:20px;width:220px;outline:none}
+.avatar{width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold}
+.page{display:none} .page.active{display:block}
+.btn-gold{background:var(--gold);color:#000;border:none;padding:8px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-dark{background:#2A2A35;color:#fff;border:1px solid #444;padding:7px 14px;border-radius:20px;cursor:pointer}
+.top{display:flex;gap:14px} .banner{flex:2.2;height:195px;border-radius:18px;background:linear-gradient(90deg,#2a2200,#6b5a00,#c9a100);padding:22px}
+.banner small{background:#fff;color:#000;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.banner h1{font-size:32px;line-height:1.1;margin:12px 0 6px}
+.box{flex:1;min-width:260px;background:#1C1C26;border-radius:16px;padding:16px;border:1px solid #2A2A35;margin-top:12px}
+.flex{display:flex;gap:12px;flex-wrap:wrap} .flex2{display:flex;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.card{background:#1C1C26;border-radius:16px;overflow:hidden;border:1px solid #2A2A35} .card img{width:100%;height:95px;object-fit:cover}
+.card-info{padding:10px} .card-info b{font-size:13px} .card-info p{font-size:11px;opacity:.6}
+input,select{width:100%;background:#0F0F16;border:1px solid #333;color:#fff;padding:10px;border-radius:10px;margin:6px 0;outline:none}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:10px;text-align:left;border-bottom:1px solid #2A2A35} th{color:var(--gold)}
+.chat-box{height:200px;overflow-y:auto;background:#0F0F16;border-radius:10px;padding:10px} .msg{background:#2A2A35;padding:7px 10px;border-radius:12px;margin:5px 0;font-size:13px;max-width:85%} .msg.me{background:var(--gold);color:#000;margin-left:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:999} .modal.show{display:flex}
+.modal-in{background:#1A1A24;padding:20px;border-radius:16px;width:90%;max-width:400px;border:2px solid var(--gold)}
+.news{border-left:3px solid var(--gold);padding:10px;margin:10px 0;background:#1C1C26;border-radius:8px}
+.xp-bar{height:14px;background:#333;border-radius:20px;overflow:hidden;margin:8px 0} .xp-fill{height:100%;background:var(--gold);width:65%;transition:.5s}
+.noti{position:relative;cursor:pointer} .noti-count{position:absolute;top:-6px;right:-6px;background:red;color:#fff;font-size:10px;padding:2px 6px;border-radius:50%}
+.noti-box{position:absolute;right:0;top:35px;background:#1C1C26;width:280px;border-radius:12px;padding:12px;display:none;z-index:999;border:1px solid #444} .noti-box.show{display:block}
+.theme-dot{width:28px;height:28px;border-radius:50%;display:inline-block;cursor:pointer;border:2px solid #fff;margin:3px}
+.tourn{border:1px solid var(--gold);border-radius:12px;padding:12px;margin:8px 0;background:#0F0F16}
+@media(max-width:700px){.top,.flex2{flex-direction:column}.header input{width:150px}}
+</style>
+</head>
+<body id="bodyTag">
+<div class="sidebar">
+<div class="active" onclick="show('home',this)">🏠</div>
+<div onclick="show('games',this)">🎮</div>
+<div onclick="show('leader',this)">🏆</div>
+<div onclick="show('friends',this)">👥</div>
+<div onclick="show('store',this)">🛒</div>
+<div onclick="show('news',this)">📰</div>
+<div onclick="show('rewards',this)">🎁</div>
+<div onclick="show('tournaments',this)">🏅</div>
+<div onclick="show('admin',this)">⚙️</div>
+<div onclick="show('profile',this)" style="margin-top:20px">👤</div>
+</div>
+
+<div class="main">
+<div class="header">
+<input placeholder="🔍 Search games..." oninput="searchTop(this.value)">
+<div style="display:flex;gap:14px;align-items:center;position:relative">
+<!-- 🔔 NOTIFICATIONS -->
+<div class="noti" onclick="toggleNoti()">🔔 <span class="noti-count" id="notiCount">3</span>
+<div class="noti-box" id="notiBox"><b>🔔 Notifications</b><p style="font-size:13px;margin:8px 0">🎁 Daily Reward ready hai! Claim karo</p><p style="font-size:13px">🏅 BGMI Tournament aaj 9 baje hai</p><p style="font-size:13px">⭐ Tum Level 26 ke kareeb ho!</p><button class="btn-dark" style="width:100%;margin-top:8px" onclick="clearNoti(event)">Sab Clear Karo</button></div>
+</div>
+<!-- 🎨 THEMES -->
+<div>🎨 <span class="theme-dot" style="background:#FFD700" onclick="setTheme('')"></span><span class="theme-dot" style="background:#00CFFF" onclick="setTheme('theme-blue')"></span><span class="theme-dot" style="background:#25D366" onclick="setTheme('theme-green')"></span><span class="theme-dot" style="background:#C084FC" onclick="setTheme('theme-purple')"></span></div>
+<div style="display:flex;gap:8px;align-items:center"><div class="avatar" id="topAvatar">SK</div><b id="topName">SK Giri</b><button class="btn-gold" onclick="openModal()">Login</button></div>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="top">
+<div class="banner"><small>⭐ Featured Game</small><h1>Black Myth:<br>Wukong</h1><p>Action • Epic Boss Battle • 2026</p><button class="btn-gold" onclick="show('games')">▶ Play Now</button> <button class="btn-dark" onclick="show('rewards')">🎁 Daily Reward</button></div>
+<div class="box" style="margin:0"><h3>⭐ XP System - Level <span id="levelTxt">25</span></h3><p style="font-size:12px">XP: <b id="xpTxt">650 / 1000</b></p><div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div><p style="font-size:12px">🔥 350 XP aur = Level 26</p><button class="btn-gold" style="margin-top:8px;width:100%" onclick="earnXP()">+ 50 XP Kamao</button></div>
+</div>
+
+<div class="flex">
+<div class="box"><h3>🎁 Daily Rewards</h3><p id="rewardTxt" style="font-size:13px;margin:8px 0">Aaj ka Reward: <b>100 Coins + 50 XP</b></p><button class="btn-gold" style="width:100%" onclick="claimReward()">🎁 Claim Reward</button><p style="font-size:12px;margin-top:8px">🔥 Streak: <b id="streakTxt">5 Din</b> • Coins: <b id="coinTxt">1250</b></p></div>
+<div class="box"><h3>🎁 Promo Code</h3><input id="promoInput" placeholder="Code likho - Try: SK100"><button class="btn-gold" style="width:100%" onclick="applyPromo()">Apply Code</button><p style="font-size:11px;opacity:.6;margin-top:6px">SK100 = 100 Coins • GOLD50 = 50% Off • WELCOME = 200 Coins</p></div>
+<div class="box"><h3>📊 Statistics</h3><p>🎮 Games: 170 • ⏱️ 125h • 🏆 Wins: 342</p><p>📈 Win Rate: 78% • 🔥 Best Streak: 12</p><button class="btn-dark" style="margin-top:8px;width:100%" onclick="show('profile')">Full Report Dekho</button></div>
+</div>
+
+<h3 style="margin:18px 0 0">🔥 Popular Games</h3><div class="grid" id="homeGames"></div>
+</div>
+
+<!-- GAMES + WISHLIST -->
+<div id="games" class="page">
+<h2>🎮 All Games Library • ❤️ Wishlist: <span id="wishCount">0</span></h2>
+<input id="searchGame" placeholder="Search karo..." oninput="renderGames()">
+<div style="margin:10px 0"><button class="btn-dark" onclick="filterGame('All')">All</button> <button class="btn-dark" onclick="filterGame('Action')">Action</button> <button class="btn-dark" onclick="filterGame('Battle')">Battle</button> <button class="btn-dark" onclick="showWishlist()">❤️ Sirf Wishlist</button></div>
+<div class="grid" id="gamesList"></div>
+</div>
+
+<!-- PROFILE + ORDER HISTORY -->
+<div id="profile" class="page">
+<h2>👤 User Profile</h2>
+<div class="box" style="display:flex;gap:14px;align-items:center"><div style="width:70px;height:70px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;font-weight:900;font-size:28px" id="profileAvatar">SK</div><div><b id="profileName" style="font-size:18px">SK Giri</b><p>Level <span id="levelTxt2">25</span> • Pro Gamer • Delhi</p><p style="color:var(--gold)">Coins: <span id="coinTxt2">1250</span> • XP: <span id="xpTxt2">650</span></p></div></div>
+<div class="flex"><div class="box"><h3>📊 Gaming Report</h3><p>⏱️ Total Play: 125h</p><p>🎮 Games: 170 | 🏆 Wins: 342</p><p>📅 Is Hafte: 32h | 🔥 Streak: 5 Din</p><div class="xp-bar"><div class="xp-fill" id="xpFill2"></div></div></div>
+<div class="box"><h3>📜 Order History</h3><div id="orderList"><p style="font-size:13px">Abhi koi order nahi hai. Store se kuch kharido.</p></div></div></div>
+<div class="box"><h3>✏️ Profile Edit + Secure Login</h3><input id="editName" placeholder="Naya naam"><input id="editPass" type="password" placeholder="Naya Secure Password (min 6 letter)"><button class="btn-gold" onclick="saveProfile()">Save Profile</button><p style="font-size:11px;opacity:.6">Password 6 se kam hoga to save nahi hoga - Secure Login ke liye.</p></div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="leader" class="page"><h2>🏆 Leaderboard</h2><div class="box"><table><tr><th>Rank</th><th>Player</th><th>Game</th><th>XP</th><th>Points</th></tr><tbody id="leaderBody"></tbody></table></div></div>
+
+<!-- FRIENDS -->
+<div id="friends" class="page"><h2>👥 Friends & Chat</h2><div class="flex"><div class="box"><h3>Online Friends</h3><div id="friendList"></div><input id="newFriend" placeholder="Dost ka naam"><button class="btn-gold" onclick="addFriend()">+ Add Friend</button></div><div class="box"><h3>💬 Squad Chat</h3><div class="chat-box" id="chatBox"></div><div style="display:flex;gap:6px"><input id="chatInput" placeholder="Message..."><button class="btn-gold" onclick="sendMsg()">Send</button></div></div></div></div>
+
+<!-- STORE -->
+<div id="store" class="page"><h2>🛒 Gaming Store</h2><p>Balance: <b style="color:var(--gold)">₹2,500</b> • Coins: <b id="coinTxt3">1250</b> • Cart: <span id="cartCount">0</span> • Discount: <span id="discountTxt">0%</span></p><div class="grid" id="storeList"></div></div>
+
+<!-- NEWS -->
+<div id="news" class="page"><h2>📰 Game News</h2><div id="newsList"></div><input id="newsTitle" placeholder="News Title"><button class="btn-gold" onclick="addNews()">+ News Add</button></div>
+
+<!-- REWARDS -->
+<div id="rewards" class="page"><h2>🎁 Daily Rewards - Rozana Reward</h2><div class="flex"><div class="box"><h3>Day 1</h3><p>50 Coins</p><button class="btn-dark" onclick="claimDay(1,50)">Claim</button></div><div class="box"><h3>Day 2</h3><p>100 Coins + 20 XP</p><button class="btn-dark" onclick="claimDay(2,100)">Claim</button></div><div class="box"><h3>Day 3</h3><p>150 Coins + 50 XP</p><button class="btn-dark" onclick="claimDay(3,150)">Claim</button></div><div class="box"><h3>Day 7 🔥</h3><p>500 Coins + Skin</p><button class="btn-gold" onclick="claimDay(7,500)">Claim</button></div></div><p style="margin-top:10px">Total Coins: <b id="coinTxt4">1250</b></p></div>
+
+<!-- TOURNAMENTS -->
+<div id="tournaments" class="page"><h2>🏅 Tournaments</h2>
+<div class="tourn"><b>🔥 BGMI Championship - Aaj 9 PM</b><p style="font-size:13px">Prize: ₹10,000 • Entry: FREE • Players: 128/200</p><button class="btn-gold" onclick="joinTourn('BGMI Championship')">Join Karo</button></div>
+<div class="tourn"><b>🎮 Free Fire Cup - Kal 7 PM</b><p style="font-size:13px">Prize: ₹5,000 • Entry: 50 Coins</p><button class="btn-gold" onclick="joinTourn('Free Fire Cup')">Join Karo</button></div>
+<div class="tourn"><b>🏆 SK Pro League - Sunday</b><p style="font-size:13px">Prize: ₹25,000 • Entry: 100 Coins • Live on YouTube</p><button class="btn-gold" onclick="joinTourn('SK Pro League')">Join Karo</button></div>
+<div class="box"><h3>➕ Naya Tournament Banao</h3><input id="tournName" placeholder="Tournament ka naam"><button class="btn-gold" onclick="createTourn()">Create Tournament</button></div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page"><h2>⚙️ Admin Panel</h2><p style="font-size:13px">Password: <b>1234</b></p><input id="adminPass" type="password" placeholder="Password"><button class="btn-gold" onclick="checkAdmin()">Admin Login</button><div id="adminArea" style="display:none;margin-top:12px"><div class="flex"><div class="box"><h3>➕ Game Add</h3><input id="aGameName" placeholder="Game naam"><button class="btn-gold" onclick="adminAddGame()">Add</button></div><div class="box"><h3>📊 Stats</h3><p>Users: 1,250 • Games: <b id="statGames">8</b> • Orders: <span id="statOrders">0</span></p></div></div></div></div>
+
+<p style="text-align:center;opacity:.4;font-size:12px;margin-top:25px">SK OFFICIAL • Made by SK Giri 🔥</p>
+</div>
+
+<!-- LOGIN MODAL - SECURE -->
+<div class="modal" id="loginModal"><div class="modal-in">
+<h2 style="color:var(--gold)">🔐 Secure Login</h2>
+<input id="loginName" placeholder="Apna Naam (min 3 letter)">
+<input id="loginPass" type="password" placeholder="Password (min 6 letter)">
+<input id="loginEmail" placeholder="Email (optional) - ex: sk@gmail.com">
+<p id="loginError" style="color:#FF5252;font-size:12px"></p>
+<button class="btn-gold" style="width:100%" onclick="doLogin()">🔐 Secure Login / Signup</button>
+<button class="btn-dark" style="width:100%;margin-top:8px" onclick="closeModal()">Band Karo</button>
+<p style="font-size:11px;opacity:.6;text-align:center;margin-top:8px">✅ Password 6+ hona chahiye • ✅ Naam 3+ hona chahiye</p>
+</div></div>
+
+<script>
+let games=[
+{name:"Free Fire MAX",cat:"Battle",price:"FREE",img:"https://picsum.photos/400/250?random=1",time:"45h"},
+{name:"BGMI",cat:"Battle",price:"FREE",img:"https://picsum.photos/400/250?random=2",time:"60h"},
+{name:"Black Myth Wukong",cat:"Action",price:"₹1,999",img:"https://picsum.photos/400/250?random=3",time:"32h"},
+{name:"GTA V",cat:"Action",price:"₹1,499",img:"https://picsum.photos/400/250?random=4",time:"80h"},
+{name:"God of War",cat:"Action",price:"₹1,299",img:"https://picsum.photos/400/250?random=5",time:"25h"},
+{name:"Need For Speed",cat:"Racing",price:"₹999",img:"https://picsum.photos/400/250?random=6",time:"18h"},
+{name:"Call of Duty",cat:"Action",price:"₹2,499",img:"https://picsum.photos/400/250?random=7",time:"40h"},
+{name:"Fortnite",cat:"Battle",price:"FREE",img:"https://picsum.photos/400/250?random=8",time:"20h"},
+];
+let curFilter='All', wishlist=[], coins=1250, xp=650, level=25, streak=5, cart=0, discount=0, orders=[], showOnlyWish=false;
+let leaders=[{name:"SK Giri",game:"BGMI",xp:9850,pts:9850},{name:"AR Bhai",game:"Free Fire",xp:9200,pts:9200},{name:"Anshal",game:"GTA V",xp:8750,pts:8750},{name:"Rohan",game:"Fortnite",xp:8100,pts:8100}];
+let friends=[{n:"AR Bhai",s:"Online 🟢"},{n:"Anshal",s:"Online 🟢"},{n:"Rohan",s:"In Game 🎮"}];
+let chats=[{u:"AR Bhai",t:"Bhai aaj raat BGMI khelenge?"},{u:"SK",t:"Haan 9 baje ready rehna 🔥"}];
+let news=[{t:"BGMI 3.6 Update Aa Gaya!",d:"Naya map aur naye gun aa gaye."},{t:"Free Fire MAX Mega Event",d:"Diamond Royale me 50% discount!"}];
+
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.sidebar div').forEach(d=>d.classList.remove('active'));btn.classList.add('active')}window.scrollTo(0,0);}
+function searchTop(v){show('games');document.getElementById('searchGame').value=v;renderGames();}
+function setTheme(t){document.body.className=t;alert('Theme change ho gaya! 🎨');}
+function toggleNoti(){document.getElementById('notiBox').classList.toggle('show')}
+function clearNoti(e){e.stopPropagation();document.getElementById('notiCount').innerText='0';document.getElementById('notiBox').innerHTML='<b>🔔 Notifications</b><p style="font-size:13px;margin-top:8px">Koi naya notification nahi hai.</p>';}
+function updateXP(){document.getElementById('xpTxt').innerText=xp+' / 1000';document.getElementById('xpTxt2').innerText=xp;document.getElementById('xpFill').style.width=(xp/10)+'%';document.getElementById('xpFill2').style.width=(xp/10)+'%';document.getElementById('levelTxt').innerText=level;document.getElementById('levelTxt2').innerText=level;}
+function updateCoins(){['coinTxt','coinTxt2','coinTxt3','coinTxt4'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerText=coins;});}
+function earnXP(){xp+=50;if(xp>=1000){xp=0;level++;alert('🎉 LEVEL UP! Ab tum Level '+level+' par ho!');}updateXP();alert('+50 XP mil gaya! ⭐');}
+function claimReward(){coins+=100;xp+=50;streak++;updateCoins();updateXP();document.getElementById('rewardTxt').innerText='✅ Aaj ka Reward Claim Ho Gaya! Kal phir aana.';document.getElementById('streakTxt').innerText=streak+' Din';alert('🎁 100 Coins + 50 XP mil gaye!');}
+function claimDay(d,c){coins+=c;updateCoins();alert('Day '+d+' Reward: '+c+' Coins mil gaye! 🎁');}
+function applyPromo(){let v=document.getElementById('promoInput').value.toUpperCase();if(v=='SK100'){coins+=100;updateCoins();alert('✅ SK100 Applied! 100 Coins mil gaye.');}else if(v=='GOLD50'){discount=50;document.getElementById('discountTxt').innerText='50%';alert('✅ GOLD50 Applied! Store me 50% Off!');}else if(v=='WELCOME'){coins+=200;updateCoins();alert('✅ WELCOME Applied! 200 Coins mil gaye.');}else alert('❌ Galat Code! Try karo: SK100');}
+function toggleWish(name,btn){if(wishlist.includes(name)){wishlist=wishlist.filter(w=>w!==name);btn.innerText='🤍 Wishlist';}else{wishlist.push(name);btn.innerText='❤️ Wishlisted';alert(name+' Wishlist me add ho gaya! ❤️');}document.getElementById('wishCount').innerText=wishlist.length;renderGames();}
+function showWishlist(){showOnlyWish=true;renderGames();}
+function filterGame(c){curFilter=c;showOnlyWish=false;renderGames();}
+function renderGames(){let q=(document.getElementById('searchGame')?.value||'').toLowerCase();let list=games.filter(g=>(curFilter=='All'||g.cat==curFilter)&&g.name.toLowerCase().includes(q));if(showOnlyWish)list=list.filter(g=>wishlist.includes(g.name));let html=list.map(g=>`<div class="card"><img src="${g.img}"><div class="card-info"><b>${g.name}</b><p>${g.time} • ${g.price}</p><button class="btn-gold" style="width:100%;margin-top:5px" onclick="alert('${g.name} start! 🎮')">▶ Play</button><button class="btn-dark" style="width:100%;margin-top:5px" onclick="toggleWish('${g.name}',this)">${wishlist.includes(g.name)?'❤️ Wishlisted':'🤍 Wishlist'}</button></div></div>`).join('')||'<p>Koi game nahi mila.</p>';document.getElementById('gamesList').innerHTML=html;document.getElementById('homeGames').innerHTML=games.slice(0,4).map(g=>`<div class="card"><img src="${g.img}"><div class="card-info"><b>${g.name}</b><p>${g.price}</p></div></div>`).join('');}
+function renderLeader(){document.getElementById('leaderBody').innerHTML=leaders.map((l,i)=>`<tr><td>${i==0?'🥇':i==1?'🥈':i==2?'🥉':i+1}</td><td><b>${l.name}</b></td><td>${l.game}</td><td>${l.xp} XP</td><td><b style="color:var(--gold)">${l.pts}</b></td></tr>`).join('');}
+function renderFriends(){document.getElementById('friendList').innerHTML=friends.map(f=>`<p style="padding:8px;background:#0F0F16;border-radius:8px;margin:5px 0">👤 <b>${f.n}</b> - ${f.s}</p>`).join('');}
+function addFriend(){let v=document.getElementById('newFriend').value;if(!v)return alert('Naam likho');friends.push({n:v,s:"Online 🟢"});renderFriends();document.getElementById('newFriend').value='';}
+function renderChat(){document.getElementById('chatBox').innerHTML=chats.map(c=>`<div class="msg ${c.u=='SK'?'me':''}"><b>${c.u}:</b> ${
